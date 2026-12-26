@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Loja</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo">
+        <a class="logo" href="index.html">Minha Loja</a>
+        <input type="search" id="busca" placeholder="Buscar produtos" aria-label="Buscar produtos">
+        <button id="abrir-carrinho" class="botao" type="button">
+            Carrinho (<span id="contador">0</span>)
+        </button>
+    </header>
+
+    <main>
+        <h1>Tecnologia para o seu dia a dia</h1>
+
+        <div class="filtros">
+            <div id="categorias" class="categorias" role="group" aria-label="Categorias"></div>
+            <label>
+                Ordenar por
+                <select id="ordem">
+                    <option value="padrao">Destaques</option>
+                    <option value="menor">Menor preço</option>
+                    <option value="maior">Maior preço</option>
+                </select>
+            </label>
+        </div>
+
+        <section id="produtos" class="produtos" aria-label="Produtos"></section>
+        <p id="sem-resultado" hidden>Nenhum produto encontrado. Tente outra busca ou categoria.</p>
+    </main>
+
+    <footer>Projeto de estudo. Produtos, preços e pedidos são fictícios.</footer>
+
+    <dialog id="carrinho" aria-labelledby="titulo-carrinho">
+        <div class="carrinho-topo">
+            <h2 id="titulo-carrinho">Seu carrinho</h2>
+            <button id="fechar-carrinho" class="botao-claro" type="button">Fechar</button>
+        </div>
+
+        <div id="conteudo-carrinho">
+            <ul id="itens"></ul>
+            <p id="carrinho-vazio">Seu carrinho está vazio.</p>
+
+            <div id="resumo">
+                <p><span>Subtotal</span> <span id="subtotal"></span></p>
+                <p><span>Frete</span> <span id="frete"></span></p>
+                <p class="total"><span>Total</span> <span id="total"></span></p>
+
+                <form id="form-pedido">
+                    <label>Nome <input name="nome" autocomplete="name" required></label>
+                    <label>Endereço <input name="endereco" autocomplete="street-address" required></label>
+                    <button class="botao" type="submit">Finalizar pedido</button>
+                </form>
+            </div>
+        </div>
+
+        <p id="confirmacao" role="status"></p>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
